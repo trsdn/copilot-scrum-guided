@@ -1,0 +1,60 @@
+# Dependabot configuration for the copilot-scrum-guided TEMPLATE repository.
+#
+# This repository ships no published package: pyproject.toml still carries the
+# unresolved PROJECT_NAME / PROJECT_DESCRIPTION scaffolding placeholders, there
+# is no src/ or tests/ tree, and [tool.semantic_release] sets upload_to_pypi to
+# false. Only the two ecosystems that genuinely exist here are configured below.
+version: 2
+
+updates:
+  # ---------------------------------------------------------------------------
+  # GitHub Actions — used by .github/workflows/ci.yml
+  #
+  # Caveat: Dependabot only scans *.yml / *.yaml under .github/workflows/, so
+  # .github/workflows/release.yml.disabled is deliberately out of reach. The
+  # actions pinned inside it (actions/checkout@v4, astral-sh/setup-uv@v4) will
+  # drift silently while that workflow stays disabled, and must be refreshed by
+  # hand if it is ever re-enabled.
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      github-actions:
+        patterns:
+          - "*"
+
+  # ---------------------------------------------------------------------------
+  # Python — the dependency floors in pyproject.toml that every project
+  # generated from this template inherits. The distribution *metadata* is
+  # placeholder scaffolding, but the dependency table itself is real and fully
+  # resolvable, so the floors are worth keeping current.
+  #
+  # versioning-strategy "increase" is required here: every constraint is an
+  # open-ended ">=" bound, which the default strategy would consider already
+  # satisfied and never raise.
+  # ---------------------------------------------------------------------------
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+      day: "monday"
+      time: "06:00"
+      timezone: "Europe/Berlin"
+    versioning-strategy: "increase"
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: "chore"
+      include: "scope"
+    groups:
+      python-dependencies:
+        patterns:
+          - "*"
